@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Your to-do_list//home</title>
+</head>
+<style>
+body{
+    min-height:100vh;
+    background: linear-gradient(135deg,#a60505 ,#7a1705 ,#360801);
+    color: rgb(0, 0, 0);
+    font-size: 25px;
+}
+h1{
+    font-size:35px;
+    text-align:center;
+    color:rgb(0, 208, 255);
+}
+li form{
+    display:inline-flex;
+}
+ul{
+    margin-left:50px;
+}
+input{
+    height:25px;
+    width:200px;
+    border-radius:5px;
+    box-shadow:5px 7px 8px rgba(0,0,0,0.8);
+}
+.done_part{
+    background-color:green;
+}
+.undone_part{
+    background-color:red;
+}
+.done_part,
+.undone_part{
+    height:100%;
+    flex-shrink:0;
+}
+.progress_bar{
+    width:300px;
+    height:20px;
+    border-radius:20px;
+    overflow:hidden;
+    background-color:rgb(30, 30, 30);
+    display:flex;
+}
+.logout_button{
+    display:flex;
+    justify-content:flex-end;
+    padding-right:50px;
+}
+.note_add_input{
+    align-items:center;
+    display: flex;
+    justify-content:center;
+    gap: calc(100vw - 600px);
+}
+.users_note{
+    width:200px;
+    flex: none;
+    border-radius:5px;
+    background-color:black;
+    color:white;
+    resize:vertical;
+    box-sizing: border-box;
+}
+.save_note_button{
+    height: 18px;
+    width: 50px;
+    position:absolute;
+    bottom: 3px;
+    left: 3px;
+}
+.note_button{
+    position:relative;
+    width:350px;
+}
+</style>
+<div class="logout_button">
+    <form action="/logout" method="post">
+        <button type="submit" name="logout_button_" style="height:30px; width:80px; border-radius:10px;"> Logout </button>
+    </form>
+</div>
+<h1><b><i><u>YOUR do-to list</u></i></b></h1>
+<br>
+<div class="note_add_input">
+    <li class="input_text_">
+        <form action="/add" method="post">
+            <input type="text" name="task" placeholder="add a text">
+        </form>
+    </li>
+    <form action="/note" method="POST">
+        <div class="note_button">
+            <textarea class="users_note" rows="3" name="message" placeholder="A note to urself...">{{note}}</textarea>
+            <button type="submit" class="save_note_button">Save</button>
+        </div>
+    </form>
+</div>
+<hr>
+<ul>
+{% for task in tasks %}
+    <li>
+    {% if task in done_task %}
+    <form action="/undone" method="post">
+        <span class="done-undone_button">
+            <input type="hidden" name="index" value="{{loop.index0}}">
+            <button type="submit" class="undone_button">
+                <svg xmlns="http://www.w3.org/2000/svg" width="11" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 0 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/></svg>
+            </button> 
+        </span>
+    </form> 
+    {% else %}
+    <form action="/done" method="post">
+        <span class="done-undone_button">
+            <input type="hidden" name="index" value="{{loop.index0}}">
+            <button type="submit" class="done_button">
+                ✔
+            </button>
+        </span> 
+    </form>
+    {% endif %}
+    {{ task }}
+    <form action="/delete" method="post">
+        <span class="delete">
+            <input type="hidden" name="index" value="{{loop.index0}}">
+            <button type="submit" style="background-color: rgb(255, 0, 0); color: rgb(255, 255, 255);">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="15px" viewBox="0 0 16 16" fill="currentColor"><path d="M6.5 1h3l.5 1H13v1H3V2h3l.5-1zM4 4h8l-.5 10a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1L4 4zm2 2v6h1V6H6zm3 0v6h1V6H9z"></svg>
+            </button>
+        </span>
+    </form>
+    </li>
+{% endfor %}
+</ul>
+<div class="progress_bar">
+    <div class="done_part" style="width: {{done_percent }}% "></div>
+    <div class="undone_part" style="width: {{undone_percent}}% "></div>
+</div>
+</html> 
