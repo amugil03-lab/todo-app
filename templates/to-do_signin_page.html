@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> Your to-do_list//signin </title>
+</head>
+
+<style>
+body{
+    min-height:100vh;
+    font-size:25px;
+    background:linear-gradient(135deg,#2ba307,#0b6604,#023b08);
+    color:rgb(0, 0, 0);
+}
+h1{
+    font-size:30px;
+    text-align:center;
+}
+input{
+    height:25px;
+    width:200px;
+    border-radius:8px;
+    color:white;
+    background-color:black;
+}
+
+</style>
+
+<body>
+<h1> todo.webapp SINGIN </h1>
+<br>
+<form action="signin_page" method="post">
+    <div class="new_username">
+        Enter a username
+        <input type="text" name="new_username_" placeholder="Enter username">
+    </div>
+    <br><br>
+    <div class="new_password">
+        Enter a password
+        <input type="password" name="new_password_" placeholder="minimum 8 charecters long">
+    </div>
+    <br><br>
+    <div class="new_password_x2">
+        Enter the password again
+        <input type="password" name="new_password_x2_" placeholder="pasword should be same">
+    </div>
+    <br>
+    <div class="signin_button">
+        <button type="submit" name="signin_button_" style="height: 30px; width:75px; border-radius:5px;">sign-in</button>
+    </div>
+</form>
+<br>
+<p style="color:red;">{{error}}</p>
+</body>
+
+</html>
