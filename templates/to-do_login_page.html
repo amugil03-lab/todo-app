@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title> YOUR todo_list//login</title>
+</head>
+
+<style>
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg, #026cde,#051e85,#01023b);
+    color:rgb(0, 0, 0);
+    font-size:25px;
+}
+.create_new_button,
+.login-button_{
+    height:30px;
+    width:80px;
+}
+h1{
+    font-size:30px;
+    text-align:center;
+}
+input{
+    height:25px;
+    width:200px;
+    border-radius:8px;
+    background-color:black;
+    color:white;
+}
+hr{
+    border:none;
+    height:3px;
+    background-color:black;
+}
+
+</style>
+
+<body>
+<h1> todo.webapp LOGIN </h1>
+<br>
+<form action="/login_page" method="post">
+    <div class="entered-username">
+        Enter your username:
+        <input type="text" name="entered-username_" placeholder="enter username">  
+    </div>
+    <br><br>
+    <div class="entered-password">
+        Enter your password:
+        <input type="password" name="entered-password_" placeholder="enter password">
+    </div>
+    <br>
+    <div class="login-button">
+        <button type="submit" name="login-button_">Login</button>
+    </div>
+</form>
+<br>
+<p style="color:red;">{{error}}</p>
+<br><hr><br>
+Dont have an account yet?
+<div class="create_new_button">
+    <form action="/create_new_pressed" method="post">
+        <button type="submit" name="create_new_button" call="crate_new_acc_button"> signe up </button>
+    </form>
+</div>
+</body>
+
+</html>
